@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poslastičarnica Gala — torte, kolači i ketering · Novi Beograd</title>
+  <meta name="description" content="Poslastičarnica Gala — ručno rađene torte, sitni kolači i kompletan ketering od najkvalitetnijih sastojaka. Novi Beograd, više od 20 godina. Naručivanje telefonom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* Gala Poslastičarnica — static build */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FAF5EE;color:#3A2820;font-family:"Jost",system-ui,sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:.005em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:#BF9B4F}
+img{display:block;max-width:100%}
+::selection{background:#E6CFA0}
+input,textarea{font-family:inherit}
+
+/* reveal on scroll */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.rev.in{opacity:1;transform:none}
+
+/* hover / motion */
+.catcard img,.bestimg img{transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.catcard:hover{box-shadow:0 24px 60px -24px rgba(58,40,32,.34)}
+.catcard:hover .catzoom{transform:scale(1.06)}
+.bestcard:hover .bestzoom{transform:scale(1.05)}
+.gli{transition:transform .7s cubic-bezier(.22,.61,.36,1),filter .5s ease}
+.glcell:hover .gli{transform:scale(1.07)}
+.pbtn{white-space:nowrap;transition:background .3s ease,color .3s ease,transform .2s ease,border-color .3s ease}
+.pbtn:hover{transform:translateY(-2px)}
+
+/* image placeholders (replace with real photos) */
+.ph{width:100%;height:100%;background:linear-gradient(135deg,#EFE4D3,#F3D9D2);display:flex;align-items:center;justify-content:center;color:rgba(58,40,32,.42);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:14px}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;color:#FBF3E7;background:transparent;transition:background .35s ease,box-shadow .35s ease,color .35s ease,backdrop-filter .35s ease}
+.nav.scrolled{background:rgba(250,245,238,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(58,40,32,.08);color:#3A2820}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,44px);height:88px;display:flex;align-items:center;gap:28px;transition:height .3s ease}
+.nav.scrolled .nav-inner{height:68px}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:30px;letter-spacing:.04em;color:inherit}
+.brand-sub{font-family:"Jost",sans-serif;font-weight:400;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#BF9B4F}
+.nav-links{margin-left:auto;display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:14px;letter-spacing:.04em;white-space:nowrap;color:inherit}
+.lang{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em}
+.lang span[data-lang]{cursor:pointer;font-weight:300;color:inherit}
+.lang span[data-lang].active{color:#BF9B4F;font-weight:600}
+.lang .sep{opacity:.4}
+.order{background:#BF9B4F;color:#fff;padding:11px 20px;border-radius:100px;font-size:13px;letter-spacing:.05em}
+.ham{background:transparent;border:0;color:inherit;padding:6px;margin:-6px -6px -6px 2px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.mmenu{position:absolute;top:100%;left:0;right:0;background:#FAF5EE;box-shadow:0 16px 34px -14px rgba(58,40,32,.32);border-top:1px solid rgba(58,40,32,.08);padding:8px clamp(20px,4vw,44px) 22px;flex-direction:column;display:none}
+.mmenu.open{display:flex}
+.mmenu a{padding:15px 2px;font-size:17px;color:#3A2820;border-bottom:1px solid rgba(58,40,32,.08)}
+.mmenu .order{margin-top:18px;background:#3A2820;color:#FBF3E7;padding:16px;text-align:center;justify-content:center;display:flex;font-size:15px;letter-spacing:.04em}
+
+@media (min-width:861px){.mmenu{display:none!important}}
+@media (max-width:860px){
+  .mhide{display:none!important}
+  .ham{display:flex}
+  .rpush{margin-left:auto}
+  .mstack{grid-template-columns:1fr!important}
+  .mstack2{grid-template-columns:1fr 1fr!important}
+  .glcell{grid-column:auto!important;grid-row:auto!important}
+  .gallery-grid{grid-auto-rows:190px!important}
+}
+@media (max-width:560px){
+  .cardgrid{grid-template-columns:1fr!important}
+  .mstack2{grid-template-columns:1fr!important}
+  .glcell{aspect-ratio:4/3}
+  .gallery-grid{grid-auto-rows:auto!important}
+}
+
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript style="display:block;padding:40px;text-align:center;font-family:Georgia,serif">
+    Poslastičarnica Gala · Džona Kenedija 9, Novi Beograd · 011 2604 439 · svakim danom 09–20h.
+    Za pun prikaz sajta uključite JavaScript.
+  </noscript>
+  <script>
+/* Gala Poslastičarnica — content + interactions (static build) */
+(function () {
+  "use strict";
+
+  var ICONS = {
+    home: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',
+    leaf: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>',
+    hand: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>',
+    award: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg>',
+    phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    pin: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    clock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    ig: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>',
+    fb: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+    check: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg>',
+    down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
+    prev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg>',
+    next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l6-6-6-6"/></svg>',
+    burger: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+    close: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+  };
+
+  var HERO_IMG = "https://images.pexels.com/photos/2144200/pexels-photo-2144200.jpeg?auto=compress&cs=tinysrgb&w=2400";
+
+  var DATA = {
+    sr: {
+      order: "Poruči", orderShort: "Poruči", scroll: "Skrolujte",
+      heroKicker: "Poslastičarnica Gala · od 2003.", heroTitle: "Trenuci vredni slavlja.",
+      heroSub: "Ručno rađene torte i poslastice od najfinijih sastojaka — u srcu Novog Beograda već više od dvadeset godina.",
+      heroCta1: "Pogledaj ponudu", heroCta2: "Poruči odmah",
+      catKicker: "Naša ponuda", catTitle: "Za svaki ukus i svaku priliku", catSub: "Od raskošnih torti do sitnih zalogaja — sve rađeno ručno, sveže i sa ljubavlju.",
+      bestKicker: "Omiljeno kod gostiju", bestTitle: "Najprodavaniji proizvodi", bestSub: "Recepti kojima se gosti vraćaju iz godine u godinu.",
+      galKicker: "Galerija", galTitle: "Svaki detalj je ručni rad", galSub: "Enterijer, poslastice i proces pripreme — pogled iza kulisa.",
+      whyKicker: "Zašto baš mi?", whyTitle: "Kvalitet koji se prepoznaje", whySub: "Više od dve decenije istog standarda i iste pažnje u svakom zalogaju.",
+      revKicker: "Recenzije", revTitle: "Šta kažu naši gosti",
+      conKicker: "Kontakt", conTitle: "Poručite ili nas posetite", conSub: "Porudžbine primamo telefonom svakog dana. Ostavite poruku i javljamo se u najkraćem roku.",
+      address: "Adresa", phone: "Telefon", hours: "Radno vreme", hoursVal: "Svakim danom i nedeljom · 09–20h",
+      formTitle: "Pošaljite upit", formSub: "Recite nam priliku, datum i broj gostiju.",
+      fName: "Vaše ime", fPhone: "Telefon ili email", fMsg: "Vaša poruka", fSubmit: "Pošalji upit",
+      thanksTitle: "Hvala!", thanksBody: "Vaš upit je zabeležen — javljamo se u najkraćem roku.",
+      footBlurb: "Domaće torte, kolači i kompletan ketering od najkvalitetnijih sastojaka. HACCP standard kvaliteta.",
+      footNav: "Navigacija", footContact: "Kontakt", footRights: "Sva prava zadržana · HACCP",
+      nav: [{ l: "Ponuda", h: "#ponuda" }, { l: "Najprodavanije", h: "#najprodavanije" }, { l: "Galerija", h: "#galerija" }, { l: "O nama", h: "#onama" }, { l: "Kontakt", h: "#kontakt" }],
+      cats: [
+        { ph: "Torte", name: "Torte", desc: "Dečije, svadbene i svečane" },
+        { ph: "Kolači", name: "Kolači", desc: "Komadni i kremasti" },
+        { ph: "Sitni kolači", name: "Sitni kolači", desc: "Mrsni i posni miks" },
+        { ph: "Sladoled", name: "Sladoled", desc: "Domaći, sezonski ukusi" },
+        { ph: "Pića", name: "Pića", desc: "Kafa i topli napici" }
+      ],
+      best: [
+        { ph: "Čokoladna torta", tag: "Bestseler", name: "Čokoladna fantazija", desc: "Slojevi tamne čokolade i krem ganaš.", price: "3.400 din/kg" },
+        { ph: "Voćna torta", tag: "Sezonsko", name: "Malina & vanila", desc: "Lagana torta sa svežom malinom.", price: "3.200 din/kg" },
+        { ph: "Krempita", tag: "Klasik", name: "Krempita", desc: "Vazdušasti krem između korica.", price: "220 din/kom" },
+        { ph: "Ešterhazi", tag: "Omiljeno", name: "Ešterhazi", desc: "Bademov biskvit i puter krem.", price: "260 din/kom" }
+      ],
+      gallery: [
+        { ph: "Enterijer", col: "1 / 3", row: "1 / 3" }, { ph: "Torta", col: "3 / 4", row: "1 / 2" },
+        { ph: "Detalj", col: "4 / 5", row: "1 / 2" }, { ph: "Priprema", col: "3 / 5", row: "2 / 3" },
+        { ph: "Poslastice", col: "1 / 2", row: "3 / 4" }, { ph: "Vitrina", col: "2 / 5", row: "3 / 4" }
+      ],
+      why: [
+        { icon: "home", title: "Domaća proizvodnja", body: "Sve nastaje u našoj kuhinji, bez skraćenica." },
+        { icon: "leaf", title: "Sveži sastojci", body: "Pravi puter, orasi, bademi i sezonsko voće." },
+        { icon: "hand", title: "Ručna izrada", body: "Svaki detalj oblikovan pažljivo, rukom." },
+        { icon: "award", title: "20+ godina", body: "Dve decenije poverenja naših gostiju." }
+      ],
+      reviews: [
+        { text: "Najbolja torta koju smo ikada probali — svi gosti su tražili preporuku.", name: "Milica J." },
+        { text: "Ketering za proslavu je bio savršen, od ukusa do izgleda. Sve pohvale.", name: "Nenad P." },
+        { text: "Naručujem godinama i nikada me nisu razočarali. Vrhunski kvalitet.", name: "Ana S." }
+      ]
+    },
+    en: {
+      order: "Order", orderShort: "Order", scroll: "Scroll",
+      heroKicker: "Gala Patisserie · since 2003", heroTitle: "Moments worth celebrating.",
+      heroSub: "Handmade cakes and pastries from the finest ingredients — in the heart of New Belgrade for over twenty years.",
+      heroCta1: "See the menu", heroCta2: "Order now",
+      catKicker: "Our menu", catTitle: "For every taste and occasion", catSub: "From lavish cakes to little bites — all made by hand, fresh and with love.",
+      bestKicker: "Guest favourites", bestTitle: "Best sellers", bestSub: "Recipes our guests come back for, year after year.",
+      galKicker: "Gallery", galTitle: "Every detail is handmade", galSub: "The interior, the pastries and the making — a look behind the scenes.",
+      whyKicker: "Why us?", whyTitle: "Quality you can recognise", whySub: "Over two decades of the same standard and the same care in every bite.",
+      revKicker: "Reviews", revTitle: "What our guests say",
+      conKicker: "Contact", conTitle: "Order or come visit us", conSub: "We take orders by phone every day. Leave a message and we'll get back to you shortly.",
+      address: "Address", phone: "Phone", hours: "Opening hours", hoursVal: "Every day, incl. Sunday · 9am–8pm",
+      formTitle: "Send an enquiry", formSub: "Tell us the occasion, date and number of guests.",
+      fName: "Your name", fPhone: "Phone or email", fMsg: "Your message", fSubmit: "Send enquiry",
+      thanksTitle: "Thank you!", thanksBody: "Your enquiry is noted — we'll reply as soon as possible.",
+      footBlurb: "Homemade cakes, pastries and full catering from the finest ingredients. HACCP quality standard.",
+      footNav: "Navigation", footContact: "Contact", footRights: "All rights reserved · HACCP",
+      nav: [{ l: "Menu", h: "#ponuda" }, { l: "Best sellers", h: "#najprodavanije" }, { l: "Gallery", h: "#galerija" }, { l: "About", h: "#onama" }, { l: "Contact", h: "#kontakt" }],
+      cats: [
+        { ph: "Cakes", name: "Cakes", desc: "Children's, wedding & celebration" },
+        { ph: "Pastries", name: "Pastries", desc: "Cut and creamy" },
+        { ph: "Petit fours", name: "Petit fours", desc: "Regular & fasting mix" },
+        { ph: "Ice cream", name: "Ice cream", desc: "Homemade, seasonal flavours" },
+        { ph: "Drinks", name: "Drinks", desc: "Coffee and hot drinks" }
+      ],
+      best: [
+        { ph: "Chocolate cake", tag: "Best seller", name: "Chocolate Fantasy", desc: "Layers of dark chocolate and cream ganache.", price: "3,400 RSD/kg" },
+        { ph: "Fruit cake", tag: "Seasonal", name: "Raspberry & Vanilla", desc: "A light cake with fresh raspberry.", price: "3,200 RSD/kg" },
+        { ph: "Cream pie", tag: "Classic", name: "Cream Pie", desc: "Airy custard between crisp layers.", price: "220 RSD/pc" },
+        { ph: "Esterhazy", tag: "Favourite", name: "Esterházy", desc: "Almond sponge and butter cream.", price: "260 RSD/pc" }
+      ],
+      gallery: [
+        { ph: "Interior", col: "1 / 3", row: "1 / 3" }, { ph: "Cake", col: "3 / 4", row: "1 / 2" },
+        { ph: "Detail", col: "4 / 5", row: "1 / 2" }, { ph: "Making", col: "3 / 5", row: "2 / 3" },
+        { ph: "Pastries", col: "1 / 2", row: "3 / 4" }, { ph: "Display", col: "2 / 5", row: "3 / 4" }
+      ],
+      why: [
+        { icon: "home", title: "Made in-house", body: "Everything is made in our kitchen, no shortcuts." },
+        { icon: "leaf", title: "Fresh ingredients", body: "Real butter, walnuts, almonds and seasonal fruit." },
+        { icon: "hand", title: "Handmade", body: "Every detail shaped carefully, by hand." },
+        { icon: "award", title: "20+ years", body: "Two decades of our guests' trust." }
+      ],
+      reviews: [
+        { text: "The best cake we've ever had — every guest asked for the recommendation.", name: "Milica J." },
+        { text: "The catering for our party was perfect, from taste to presentation. Highly recommend.", name: "Nenad P." },
+        { text: "I've been ordering for years and they never disappoint. Top quality.", name: "Ana S." }
+      ]
+    }
+  };
+
+  var ph = function (label) { return '<div class="ph">' + label + '</div>'; };
+
+  function render() {
+    var lang = localStorage.getItem("gala-lang") || "sr";
+    if (lang !== "en" && lang !== "sr") lang = "sr";
+    document.documentElement.lang = lang;
+    var t = DATA[lang];
+
+    var navLinks = t.nav.map(function (n) { return '<a href="' + n.h + '">' + n.l + "</a>"; }).join("");
+    var langHtml = '<span data-lang="sr" class="' + (lang === "sr" ? "active" : "") + '">SR</span><span class="sep">/</span><span data-lang="en" class="' + (lang === "en" ? "active" : "") + '">EN</span>';
+
+    var cats = t.cats.map(function (c) {
+      return '<a href="#najprodavanije" class="catcard pbtn" style="display:block;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 40px -26px rgba(58,40,32,.4)">' +
+        '<div class="bestimg" style="position:relative;aspect-ratio:4/5;overflow:hidden"><div class="catzoom gli" style="position:absolute;inset:0">' + ph(c.ph) + '</div></div>' +
+        '<div style="padding:24px 26px 26px"><h3 style="font-size:27px">' + c.name + '</h3><p style="margin-top:6px;font-size:14px;font-weight:300;color:rgba(58,40,32,.6)">' + c.desc + '</p></div></a>';
+    }).join("");
+
+    var best = t.best.map(function (b) {
+      return '<div class="bestcard" style="background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 44px -28px rgba(58,40,32,.45);display:flex;flex-direction:column">' +
+        '<div class="bestimg" style="position:relative;aspect-ratio:1/1;overflow:hidden"><div class="bestzoom gli" style="position:absolute;inset:0">' + ph(b.ph) + '</div>' +
+        '<span style="position:absolute;top:14px;left:14px;background:rgba(251,243,231,.92);color:#3A2820;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:100px">' + b.tag + '</span></div>' +
+        '<div style="padding:22px 22px 24px;display:flex;flex-direction:column;flex:1"><h3 style="font-size:24px">' + b.name + '</h3>' +
+        '<p style="margin-top:8px;font-size:13.5px;font-weight:300;color:rgba(58,40,32,.62);flex:1">' + b.desc + '</p>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px"><span style="font-family:\'Cormorant Garamond\',serif;font-weight:600;font-size:26px">' + b.price + '</span>' +
+        '<a href="tel:0112604439" class="pbtn" style="background:#3A2820;color:#FBF3E7;padding:10px 18px;border-radius:100px;font-size:13px;letter-spacing:.04em">' + t.orderShort + '</a></div></div></div>';
+    }).join("");
+
+    var gallery = t.gallery.map(function (g) {
+      return '<div class="glcell" style="grid-column:' + g.col + ';grid-row:' + g.row + ';border-radius:20px;overflow:hidden;position:relative"><div class="gli" style="position:absolute;inset:0">' + ph(g.ph) + '</div></div>';
+    }).join("");
+
+    var why = t.why.map(function (w) {
+      return '<div style="text-align:center;padding:0 8px"><div style="width:72px;height:72px;margin:0 auto 22px;border-radius:50%;border:1px solid rgba(216,190,134,.5);display:flex;align-items:center;justify-content:center;color:#D8BE86">' + ICONS[w.icon] + '</div>' +
+        '<h3 style="font-size:24px;color:#F7EFE0">' + w.title + '</h3><p style="margin-top:10px;font-size:14px;font-weight:300;color:rgba(243,231,214,.68)">' + w.body + '</p></div>';
+    }).join("");
+
+    var reviews = t.reviews.map(function (r) {
+      return '<div style="min-width:100%;padding:0 clamp(8px,4vw,60px)"><div style="color:#BF9B4F;font-size:20px;letter-spacing:4px;margin-bottom:22px">★★★★★</div>' +
+        '<p style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:clamp(22px,3vw,32px);line-height:1.4">“' + r.text + '”</p>' +
+        '<div style="margin-top:26px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:rgba(58,40,32,.6)">' + r.name + '</div></div>';
+    }).join("");
+
+    var dots = t.reviews.map(function (_, i) {
+      return '<span data-dot="' + i + '" style="width:9px;height:9px;border-radius:50%;cursor:pointer;background:' + (i === 0 ? "#BF9B4F" : "rgba(58,40,32,.25)") + ';transition:background .3s ease"></span>';
+    }).join("");
+
+    var html =
+      '<nav class="nav" id="nav"><div class="nav-inner">' +
+        '<a href="#top" class="brand">GALA<span class="brand-sub mhide">Poslastičarnica</span></a>' +
+        '<div class="nav-links mhide">' + navLinks + '</div>' +
+        '<div class="lang rpush">' + langHtml + '</div>' +
+        '<a href="#kontakt" class="pbtn order mhide">' + t.order + '</a>' +
+        '<button class="ham" id="ham" aria-label="Meni">' + ICONS.burger + '</button>' +
+      '</div><div class="mmenu" id="mmenu">' + navLinks + '<a href="tel:0112604439" class="pbtn order">' + t.order + ' · 011 2604 439</a></div></nav>' +
+
+      '<header id="top" style="position:relative;height:100vh;min-height:620px;display:flex;align-items:center;justify-content:center;text-align:center">' +
+        '<img class="hero-img" src="' + HERO_IMG + '" alt="Torta Gala">' +
+        '<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(40,25,18,.55) 0%,rgba(40,25,18,.42) 45%,rgba(40,25,18,.72) 100%)"></div>' +
+        '<div style="position:relative;padding:96px 24px 24px;max-width:860px;color:#FBF3E7">' +
+          '<div style="font-size:12px;letter-spacing:.42em;text-transform:uppercase;margin-bottom:24px;color:#EAD7B4">' + t.heroKicker + '</div>' +
+          '<h1 style="font-size:clamp(40px,6vw,86px);font-weight:600;line-height:1.12;padding-bottom:.12em;text-wrap:balance;text-shadow:0 2px 24px rgba(30,18,12,.35);color:#FBF3E7">' + t.heroTitle + '</h1>' +
+          '<p style="font-size:clamp(16px,1.7vw,20px);font-weight:300;line-height:1.65;max-width:52ch;margin:30px auto 40px;text-shadow:0 1px 12px rgba(30,18,12,.35);color:rgba(251,243,231,.95)">' + t.heroSub + '</p>' +
+          '<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">' +
+            '<a href="#ponuda" class="pbtn" style="background:#FBF3E7;color:#3A2820;padding:16px 34px;border-radius:100px;font-size:15px;letter-spacing:.04em">' + t.heroCta1 + '</a>' +
+            '<a href="tel:0112604439" class="pbtn" style="background:transparent;color:#FBF3E7;padding:16px 34px;border-radius:100px;font-size:15px;letter-spacing:.04em;border:1.5px solid rgba(251,243,231,.7)">' + t.heroCta2 + '</a>' +
+          '</div></div>' +
+        '<div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(251,243,231,.8);display:flex;flex-direction:column;align-items:center;gap:8px"><span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase">' + t.scroll + '</span>' + ICONS.down + '</div>' +
+      '</header>' +
+
+      '<section id="ponuda" style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,44px)">' +
+        '<div class="rev" style="text-align:center;max-width:620px;margin:0 auto 56px"><div style="font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#BF9B4F;margin-bottom:16px">' + t.catKicker + '</div><h2 style="font-size:clamp(34px,4.4vw,56px)">' + t.catTitle + '</h2><p style="margin-top:18px;font-size:17px;font-weight:300;color:rgba(58,40,32,.66)">' + t.catSub + '</p></div>' +
+        '<div class="rev mstack2 cardgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)">' + cats + '</div>' +
+      '</section>' +
+
+      '<section id="najprodavanije" style="background:#F3E7D6"><div style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,44px)">' +
+        '<div class="rev" style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:52px"><div><div style="font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#BF9B4F;margin-bottom:16px">' + t.bestKicker + '</div><h2 style="font-size:clamp(34px,4.4vw,56px)">' + t.bestTitle + '</h2></div><p style="font-size:16px;font-weight:300;color:rgba(58,40,32,.62);max-width:38ch">' + t.bestSub + '</p></div>' +
+        '<div class="rev mstack2 cardgrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,24px)">' + best + '</div>' +
+      '</div></section>' +
+
+      '<section id="galerija" style="max-width:1440px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,44px)">' +
+        '<div class="rev" style="text-align:center;max-width:620px;margin:0 auto 52px"><div style="font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#BF9B4F;margin-bottom:16px">' + t.galKicker + '</div><h2 style="font-size:clamp(34px,4.4vw,56px)">' + t.galTitle + '</h2><p style="margin-top:18px;font-size:17px;font-weight:300;color:rgba(58,40,32,.66)">' + t.galSub + '</p></div>' +
+        '<div class="rev mstack2 gallery-grid" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px">' + gallery + '</div>' +
+      '</section>' +
+
+      '<section id="onama" style="background:#3A2820;color:#F3E7D6"><div style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,44px)">' +
+        '<div class="rev" style="text-align:center;max-width:640px;margin:0 auto 64px"><div style="font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#D8BE86;margin-bottom:16px">' + t.whyKicker + '</div><h2 style="font-size:clamp(34px,4.4vw,56px);color:#F7EFE0">' + t.whyTitle + '</h2><p style="margin-top:18px;font-size:17px;font-weight:300;color:rgba(243,231,214,.72)">' + t.whySub + '</p></div>' +
+        '<div class="rev mstack2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,44px)">' + why + '</div>' +
+      '</div></section>' +
+
+      '<section style="max-width:1080px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,44px);text-align:center">' +
+        '<div class="rev"><div style="font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#BF9B4F;margin-bottom:16px">' + t.revKicker + '</div><h2 style="font-size:clamp(34px,4.4vw,56px);margin-bottom:48px">' + t.revTitle + '</h2></div>' +
+        '<div class="rev" style="overflow:hidden"><div id="carousel" style="display:flex;transition:transform .6s cubic-bezier(.22,.61,.36,1)">' + reviews + '</div></div>' +
+        '<div style="display:flex;align-items:center;justify-content:center;gap:22px;margin-top:40px">' +
+          '<button id="cprev" class="pbtn" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(58,40,32,.25);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">' + ICONS.prev + '</button>' +
+          '<div id="dots" style="display:flex;gap:9px">' + dots + '</div>' +
+          '<button id="cnext" class="pbtn" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(58,40,32,.25);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">' + ICONS.next + '</button>' +
+        '</div>' +
+      '</section>' +
+
+      '<section id="kontakt" style="background:#F3E7D6"><div style="max-width:1280px;margin:0 auto;padding:clamp(72px,10vw,128px) clamp(20px,4vw,44px)">' +
+        '<div class="rev mstack" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start">' +
+          '<div><div style="font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#BF9B4F;margin-bottom:16px">' + t.conKicker + '</div><h2 style="font-size:clamp(34px,4.4vw,56px)">' + t.conTitle + '</h2><p style="margin-top:18px;font-size:16px;font-weight:300;color:rgba(58,40,32,.66);max-width:44ch">' + t.conSub + '</p>' +
+            '<div style="margin-top:36px;display:flex;flex-direction:column;gap:22px">' +
+              '<div style="display:flex;gap:16px;align-items:flex-start"><div style="color:#BF9B4F;margin-top:2px">' + ICONS.pin + '</div><div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(58,40,32,.55)">' + t.address + '</div><div style="font-size:18px;margin-top:3px">Džona Kenedija 9, Novi Beograd</div></div></div>' +
+              '<div style="display:flex;gap:16px;align-items:flex-start"><div style="color:#BF9B4F;margin-top:2px">' + ICONS.phone + '</div><div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(58,40,32,.55)">' + t.phone + '</div><a href="tel:0112604439" style="font-size:18px;margin-top:3px;display:block">011 2604 439 · 065 2604 439</a></div></div>' +
+              '<div style="display:flex;gap:16px;align-items:flex-start"><div style="color:#BF9B4F;margin-top:2px">' + ICONS.clock + '</div><div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(58,40,32,.55)">' + t.hours + '</div><div style="font-size:18px;margin-top:3px">' + t.hoursVal + '</div></div></div>' +
+            '</div>' +
+            '<div style="margin-top:30px;border-radius:20px;overflow:hidden;border:1px solid rgba(58,40,32,.12)"><iframe title="Mapa" src="https://www.google.com/maps?q=D%C5%BEona%20Kenedija%209%2C%20Novi%20Beograd&output=embed" style="width:100%;height:240px;border:0;display:block" loading="lazy"></iframe></div>' +
+          '</div>' +
+          '<div style="background:#fff;border-radius:24px;padding:clamp(28px,4vw,44px);box-shadow:0 24px 70px -34px rgba(58,40,32,.4)"><div id="formWrap">' +
+            '<form id="contactForm"><h3 style="font-size:28px;margin-bottom:6px">' + t.formTitle + '</h3><p style="font-size:14px;font-weight:300;color:rgba(58,40,32,.6);margin-bottom:24px">' + t.formSub + '</p>' +
+            '<div style="display:flex;flex-direction:column;gap:16px">' +
+              '<input required placeholder="' + t.fName + '" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(58,40,32,.16);background:#FAF5EE;font-size:15px;outline:none">' +
+              '<input required placeholder="' + t.fPhone + '" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(58,40,32,.16);background:#FAF5EE;font-size:15px;outline:none">' +
+              '<textarea required placeholder="' + t.fMsg + '" style="width:100%;min-height:120px;padding:14px 16px;border-radius:12px;border:1px solid rgba(58,40,32,.16);background:#FAF5EE;font-size:15px;outline:none;resize:vertical"></textarea>' +
+              '<button type="submit" class="pbtn" style="background:#BF9B4F;color:#fff;padding:16px;border-radius:100px;font-size:15px;letter-spacing:.04em;border:0;cursor:pointer">' + t.fSubmit + '</button>' +
+            '</div></form></div></div>' +
+        '</div>' +
+      '</div></section>' +
+
+      '<footer style="background:#2B1B14;color:rgba(243,231,214,.72)"><div class="mstack2" style="max-width:1280px;margin:0 auto;padding:72px clamp(20px,4vw,44px) 40px;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:44px">' +
+        '<div><div style="font-family:\'Cormorant Garamond\',serif;font-weight:700;font-size:34px;letter-spacing:.04em;color:#F7EFE0">GALA</div><div style="font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#D8BE86;margin-top:6px">Poslastičarnica</div><p style="margin-top:20px;max-width:38ch;font-size:14px;font-weight:300">' + t.footBlurb + '</p></div>' +
+        '<div><div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#D8BE86;margin-bottom:16px">' + t.footNav + '</div><div style="display:flex;flex-direction:column;gap:11px;font-size:14px">' + navLinks + '</div></div>' +
+        '<div><div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#D8BE86;margin-bottom:16px">' + t.footContact + '</div><div style="display:flex;flex-direction:column;gap:11px;font-size:14px"><a href="tel:0112604439">011 2604 439</a><a href="mailto:suzrgala@gmail.com">suzrgala@gmail.com</a><div>Džona Kenedija 9, Novi Beograd</div><div style="display:flex;gap:14px;margin-top:6px"><a href="https://www.instagram.com/gala_poslasticarnica/" target="_blank" rel="noopener" style="color:#D8BE86">' + ICONS.ig + '</a><a href="https://www.facebook.com/Poslasticarnica-Gala-229083630493148/" target="_blank" rel="noopener" style="color:#D8BE86">' + ICONS.fb + '</a></div></div></div>' +
+      '</div><div style="border-top:1px solid rgba(243,231,214,.14)"><div style="max-width:1280px;margin:0 auto;padding:20px clamp(20px,4vw,44px);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>© 2003–2026 Poslastičarnica Gala</span><span>' + t.footRights + '</span></div></div></footer>';
+
+    document.getElementById("app").innerHTML = html;
+    wire(lang, t);
+  }
+
+  function wire(lang, t) {
+    var nav = document.getElementById("nav");
+    var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 60); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // language toggle
+    document.querySelectorAll(".lang span[data-lang]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        localStorage.setItem("gala-lang", el.getAttribute("data-lang"));
+        location.reload();
+      });
+    });
+
+    // hamburger
+    var ham = document.getElementById("ham");
+    var mmenu = document.getElementById("mmenu");
+    ham.addEventListener("click", function () {
+      var open = mmenu.classList.toggle("open");
+      ham.innerHTML = open ? ICONS.close : ICONS.burger;
+    });
+    mmenu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { mmenu.classList.remove("open"); ham.innerHTML = ICONS.burger; });
+    });
+
+    // reveal
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".rev").forEach(function (el) { io.observe(el); });
+
+    // carousel
+    var track = document.getElementById("carousel");
+    var dots = Array.prototype.slice.call(document.querySelectorAll("#dots span"));
+    var n = t.reviews.length, ri = 0;
+    function go(i) {
+      ri = (i + n) % n;
+      track.style.transform = "translateX(-" + ri * 100 + "%)";
+      dots.forEach(function (d, k) { d.style.background = k === ri ? "#BF9B4F" : "rgba(58,40,32,.25)"; });
+    }
+    document.getElementById("cprev").addEventListener("click", function () { go(ri - 1); });
+    document.getElementById("cnext").addEventListener("click", function () { go(ri + 1); });
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+
+    // form
+    var form = document.getElementById("contactForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("formWrap").innerHTML =
+        '<div style="text-align:center;padding:40px 0"><div style="width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:#F3E7D6;display:flex;align-items:center;justify-content:center;color:#BF9B4F">' + ICONS.check + '</div>' +
+        '<h3 style="font-size:28px">' + t.thanksTitle + '</h3><p style="margin-top:10px;font-size:15px;font-weight:300;color:rgba(58,40,32,.66)">' + t.thanksBody + '</p></div>';
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
+  else render();
+})();
+
+</script>
+</body>
+</html>
